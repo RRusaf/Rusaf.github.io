@@ -425,7 +425,7 @@ ${header({ crumb })}
     ${p.process.length ? block('Approach', `<ol class="steps">${p.process.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>`) : ''}
     ${block(esc(p.findingsLabel), `<div class="findings">${p.findings.map(([h, t]) => `<article><h3 class="h4">${esc(h)}</h3><p>${esc(t)}</p></article>`).join('')}</div>`)}
     ${p.gallery.length ? block('Artefacts', `<div class="gallery">${p.gallery.map((g) => `<figure><button type="button" class="zoom" data-zoom="${u(g.src)}" data-cap="${esc(g.caption)}" aria-label="Enlarge: ${esc(g.caption)}">${img(g, { sizes: '(max-width: 900px) 90vw, 560px' })}</button><figcaption>${esc(g.caption)}</figcaption></figure>`).join('')}</div>`) : ''}
-    ${p.links.length ? block('Documents', `<ul class="doc-links">${p.links.map((l) => `<li>${ext(l.href, `<span>${esc(l.label)}</span>${icon.ext}`)}</li>`).join('')}</ul><p class="muted small">Opens in Google Drive.</p>`) : ''}
+    ${p.links.length ? block('Documents', `<ul class="doc-links">${p.links.map((l) => `<li>${ext(u(l.href), `<span>${esc(l.label)}</span>${icon.ext}`)}</li>`).join('')}</ul><p class="muted small">${esc(p.linksNote || 'Opens in Google Drive.')}</p>`) : ''}
   </div>
   <nav class="wrap cs-next" aria-label="More projects">
     <a href="${u(projectUrl(prev))}" class="cs-prev">${icon.arrowL}<span><small>Previous</small>${esc(prev.title.split(':')[0])}</span></a>
